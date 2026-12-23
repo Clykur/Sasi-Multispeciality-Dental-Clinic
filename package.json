@@ -1,0 +1,42 @@
+{
+  "name": "sasi-multispeciality-dental-clinic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "test": "tsc --ignoreConfig src/lib/whatsapp.test.ts --outDir /tmp/sasi-test --module commonjs --target ES2022 --types node --esModuleInterop --skipLibCheck && node /tmp/sasi-test/lib/whatsapp.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic/issues"
+  },
+  "homepage": "https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic#readme",
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}
