@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/*
+  Strict 3-color system (60 / 30 / 10):
+  - 60% Dominant:  #FAF8F3 (Ivory White)
+  - 30% Secondary: #0A3F3F (Deep Teal)
+  - 10% Accent:    #C9E7DC (Soft Mint)
+*/
+:root {
+  --nav-h: 74px;
+  --dominant: #faf8f3;
+  --secondary: #0a3f3f;
+  --accent: #c9e7dc;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 84px;
+  }
+}
+
+@theme inline {
+  --color-ivory: var(--dominant);
+  --color-surface: var(--dominant);
+  --color-ivory-deep: var(--dominant);
+  --color-teal: var(--secondary);
+  --color-teal-deep: var(--secondary);
+  --color-teal-soft: var(--secondary);
+  --color-ink: var(--secondary);
+  --color-ink-muted: color-mix(in srgb, var(--secondary) 72%, var(--dominant));
+  --color-line: color-mix(in srgb, var(--secondary) 16%, var(--dominant));
+  --color-mint: var(--accent);
+  --color-mint-tint: color-mix(in srgb, var(--accent) 36%, var(--dominant));
+  --color-brass: var(--secondary);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+.section-screen {
+  min-height: calc(100svh - var(--nav-h));
+  scroll-margin-top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--dominant);
+  color: var(--secondary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+/* Native CSS scroll progress hairline */
+.scroll-progress-bar {
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  background-color: var(--secondary);
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear forwards;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes grow-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Seamless horizontal marquee ticker */
+@keyframes hero-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: hero-marquee 28s linear infinite;
+  }
+  .marquee-shell:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Soft mint-tinted hero stage using only dominant + accent */
+.bg-hero-poster {
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 56%, var(--accent), transparent 72%),
+    var(--dominant);
+  border: 1px solid color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+
+/* Accessible <details> accordions */
+.ruled-accordion details {
+  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 16%, transparent);
+}
+
+.ruled-accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.ruled-accordion summary:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: -2px;
+  background-color: color-mix(in srgb, var(--accent) 42%, var(--dominant));
+}
+
+.ruled-accordion summary:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ruled-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.ruled-accordion summary .acc-icon {
+  transition: transform 0.22s ease;
+}
+
+.ruled-accordion details[open] > summary .acc-icon {
+  transform: rotate(45deg);
+}
+
+.ruled-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.ruled-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ruled-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruled-accordion summary .acc-icon {
+    transition: none;
+  }
+}
+
+/* Post-interaction validation using only secondary + accent */
+.field-wrap :is(input, select, textarea):user-invalid {
+  border-color: var(--secondary);
+  border-bottom-width: 2px;
+  background-color: color-mix(in srgb, var(--accent) 32%, var(--dominant));
+}
+
+.field-wrap :is(input, select, textarea):user-valid {
+  border-color: var(--secondary);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background: var(--secondary);
+  color: var(--dominant);
+  padding: 0.7rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

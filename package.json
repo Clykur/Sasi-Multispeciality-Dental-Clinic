@@ -1,0 +1,47 @@
+{
+  "name": "sasi-multispeciality-dental-clinic",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "test": "node -e \"const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');const out=path.join(os.tmpdir(),'sasi-test');fs.rmSync(out,{recursive:true,force:true});cp.execFileSync(process.execPath,[require.resolve('typescript/bin/tsc'),'--ignoreConfig','src/lib/whatsapp.test.ts','--outDir',out,'--module','commonjs','--target','ES2022','--types','node','--esModuleInterop','--skipLibCheck'],{stdio:'inherit'});cp.execFileSync(process.execPath,[path.join(out,'lib','whatsapp.test.js')],{stdio:'inherit'});fs.rmSync(out,{recursive:true,force:true});\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic/issues"
+  },
+  "homepage": "https://github.com/Clykur/Sasi-Multispeciality-Dental-Clinic#readme",
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "^15.5.31",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}
